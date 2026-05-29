@@ -3,5 +3,7 @@ node_modules/
 customers.db
 *.db-shm
 *.db-wal
-# 루트 원본 사진 (public/images/ 에 복사됨)
-KakaoTalk_*.jpg
+# 루트 원본 사진만 제외 (public/images/ 는 포함)
+/KakaoTalk_*.jpg
+/*.jpg
+/*.png
