@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>든든홈케어 | 포항 에어컨 청소·입주청소 전문</title>
+  <meta name="description" content="든든홈케어 — 포항 전문 에어컨 분해 청소 & 입주청소 서비스. 벽걸이·스탠드·시스템 에어컨, 입주·이사 청소 전문. 깨끗하고 건강한 공간을 만들어 드립니다." />
+  <!-- Google Analytics 4 — 측정 ID를 G-XXXXXXXXXX 자리에 입력하세요 -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #1a6fc4;
+      --primary-d: #145499;
+      --accent:    #00b4d8;
+      --bg:        #f4f8fb;
+      --text:      #1a1a2e;
+      --gray:      #6b7280;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body  { font-family: 'Noto Sans KR', sans-serif; color: var(--text); background: #fff; }
+
+    /* ── 네비게이션 ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    .nav-logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: .95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-naver {
+      background: #03C75A; color: #fff; padding: .5rem 1.1rem;
+      border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .85rem;
+      transition: background .2s; white-space: nowrap;
+    }
+    .nav-naver:hover { background: #02a84a; }
+    .nav-cta {
+      background: var(--primary); color: #fff; padding: .5rem 1.3rem;
+      border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9rem;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--primary-d); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* ── 히어로 ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d3b6e 0%, #1a6fc4 60%, #00b4d8 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 5vw 40px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,192L60,202.7C120,213,240,235,360,229.3C480,224,600,192,720,181.3C840,171,960,181,1080,192C1200,203,1320,213,1380,218.7L1440,224V320H0Z"/></svg>') bottom/cover no-repeat;
+    }
+    .hero-content { text-align: center; color: #fff; position: relative; max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
+      padding: .35rem 1rem; border-radius: 999px;
+      font-size: .85rem; font-weight: 600; letter-spacing: .5px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+    .hero-title .highlight { color: #90e0ef; }
+    .hero-sub { font-size: 1.1rem; font-weight: 400; opacity: .88; line-height: 1.7; margin-bottom: 2.5rem; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--primary); padding: .85rem 2.2rem;
+      border-radius: 999px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+    .btn-outline-white {
+      background: transparent; color: #fff; padding: .85rem 2.2rem;
+      border: 2px solid rgba(255,255,255,.7); border-radius: 999px;
+      font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.12); }
+    .btn-naver-hero {
+      background: #03C75A; color: #fff; padding: .85rem 2rem;
+      border-radius: 999px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(3,199,90,.4);
+    }
+    .btn-naver-hero:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(3,199,90,.55); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; justify-content: center; margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 2rem; font-weight: 800; }
+    .hero-stat .label { font-size: .8rem; opacity: .75; margin-top: .2rem; }
+
+    /* ── 섹션 공통 ── */
+    section { padding: 80px 5vw; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag {
+      display: inline-block;
+      background: #e0f0ff; color: var(--primary);
+      padding: .3rem .9rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .5px;
+      margin-bottom: .8rem;
+    }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; line-height: 1.2; }
+    .section-desc { color: var(--gray); margin-top: .7rem; font-size: 1rem; line-height: 1.7; }
+
+    /* ── 서비스 카드 ── */
+    #services { background: var(--bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 2rem 1.5rem; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+    .service-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .service-card p { font-size: .9rem; color: var(--gray); line-height: 1.6; }
+    .service-price {
+      display: inline-block; margin-top: .8rem;
+      background: #e0f0ff; color: var(--primary);
+      padding: .3rem .8rem; border-radius: 999px;
+      font-size: .85rem; font-weight: 700;
+    }
+    .price-list { margin-top: .9rem; width: 100%; border-top: 1px solid #e5e7eb; padding-top: .7rem; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .35rem 0; border-bottom: 1px dashed #e5e7eb; font-size: .88rem;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-val { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+    /* ── 갤러리 ── */
+    #gallery .gallery-tabs { display: flex; gap: .7rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: .5rem 1.3rem; border-radius: 999px; border: 2px solid #dde3ea;
+      background: #fff; color: var(--gray); font-weight: 600; font-size: .9rem;
+      cursor: pointer; transition: all .2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      aspect-ratio: 4/3; cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .35s;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: .25rem .7rem; border-radius: 999px;
+      font-size: .75rem; font-weight: 700; color: #fff;
+    }
+    .badge-before { background: #ef4444; }
+    .badge-after  { background: #22c55e; }
+    .badge-house  { background: #8b5cf6; }
+
+    /* 라이트박스 */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,.88); align-items: center; justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 8px; object-fit: contain; }
+    #lightbox .close-btn {
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      color: #fff; font-size: 2rem; cursor: pointer; line-height: 1;
+    }
+    #lightbox .prev, #lightbox .next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,.15); color: #fff; border: none;
+      width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    #lightbox .prev { left: 1rem; }
+    #lightbox .next { right: 1rem; }
+    #lightbox .prev:hover, #lightbox .next:hover { background: rgba(255,255,255,.3); }
+
+    /* ── 프로세스 ── */
+    #process { background: var(--bg); }
+    .process-steps { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .process-step {
+      flex: 1; min-width: 160px; max-width: 200px;
+      background: #fff; border-radius: var(--radius);
+      padding: 1.8rem 1.2rem; text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      position: relative;
+    }
+    .process-step::after {
+      content: '→';
+      position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+      font-size: 1.2rem; color: var(--accent); font-weight: 700;
+    }
+    .process-step:last-child::after { display: none; }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-weight: 800; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .8rem;
+    }
+    .process-step h4 { font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+    .process-step p  { font-size: .82rem; color: var(--gray); line-height: 1.5; }
+
+    /* ── 리뷰 ── */
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; }
+    .review-card {
+      background: var(--bg); border-radius: var(--radius);
+      padding: 1.5rem; border-left: 4px solid var(--primary);
+    }
+    .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: .5rem; }
+    .review-text { font-size: .93rem; line-height: 1.7; color: #374151; margin-bottom: .8rem; }
+    .review-author { font-size: .82rem; color: var(--gray); font-weight: 600; }
+
+    /* ── 예약 폼 ── */
+    #reservation { background: linear-gradient(135deg, #0d3b6e, #1a6fc4); }
+    #reservation .section-header .section-tag { background: rgba(255,255,255,.2); color: #fff; }
+    #reservation .section-header .section-title { color: #fff; }
+    #reservation .section-header .section-desc { color: rgba(255,255,255,.8); }
+
+    .form-card {
+      max-width: 680px; margin: 0 auto;
+      background: #fff; border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: .85rem; font-weight: 600; color: #374151; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: .75rem 1rem; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; font-size: .95rem; font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,111,196,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      width: 100%; margin-top: 1.2rem;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 1rem; font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .form-submit:hover { background: var(--primary-d); transform: translateY(-1px); }
+    .form-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    #form-result { margin-top: 1rem; text-align: center; font-weight: 600; font-size: .95rem; display: none; }
+    #form-result.success { color: #16a34a; }
+    #form-result.error   { color: #dc2626; }
+    .privacy-note { font-size: .78rem; color: var(--gray); text-align: center; margin-top: .8rem; }
+
+    /* ── CTA 배너 ── */
+    #cta {
+      background: #0d3b6e; color: #fff;
+      padding: 3rem 5vw; text-align: center;
+    }
+    #cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: .8rem; }
+    #cta p  { opacity: .8; margin-bottom: 1.8rem; }
+    .cta-phone {
+      font-size: 1.8rem; font-weight: 800; color: #90e0ef; display: block; margin-bottom: 1.5rem;
+      text-decoration: none;
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      background: #111827; color: #9ca3af;
+      padding: 2.5rem 5vw; font-size: .85rem;
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      align-items: center; justify-content: space-between;
+    }
+    footer .footer-brand { font-weight: 700; color: #fff; font-size: 1rem; }
+
+    /* ── CTA 네이버 버튼 ── */
+    .btn-naver-cta {
+      background: #03C75A; color: #fff; padding: .85rem 2rem;
+      border-radius: 999px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-naver-cta:hover { background: #02a84a; }
+
+    /* ── 플로팅 버튼 ── */
+    .floating-btns {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
+      display: flex; flex-direction: column; gap: .7rem; align-items: flex-end;
+    }
+    .floating-cta {
+      background: var(--primary); color: #fff;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(26,111,196,.5);
+      animation: pulse 2.5s infinite;
+    }
+    .floating-naver {
+      background: #03C75A; color: #fff;
+      display: flex; align-items: center; gap: .5rem;
+      padding: .6rem 1.1rem; border-radius: 999px;
+      font-size: .88rem; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(3,199,90,.45);
+      white-space: nowrap;
+    }
+    .floating-naver:hover { background: #02a84a; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(26,111,196,.5); }
+      50%       { box-shadow: 0 4px 30px rgba(26,111,196,.85); }
+    }
+
+    /* ── 모바일 ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.mobile-open {
+        display: flex; flex-direction: column; gap: 1rem;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: #fff; padding: 1.5rem 5vw;
+        box-shadow: 0 8px 20px rgba(0,0,0,.1);
+      }
+      .form-grid { grid-template-columns: 1fr; }
+      .process-step::after { display: none; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav id="navbar">
+  <div class="nav-logo">든든<span>홈케어</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">서비스</a></li>
+    <li><a href="#gallery">시공사례</a></li>
+    <li><a href="#process">진행과정</a></li>
+    <li><a href="#reviews">고객후기</a></li>
+    <li><a href="#reservation">예약문의</a></li>
+  </ul>
+  <a class="nav-naver" href="https://map.naver.com/p/entry/place/2007117560" target="_blank" rel="noopener">네이버 예약</a>
+  <a class="nav-cta" href="#reservation">무료 견적 받기</a>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- 히어로 -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📍 포항 전문 청소 서비스</div>
+    <h1 class="hero-title">
+      에어컨 청소부터<br/>
+      <span class="highlight">입주청소</span>까지<br/>
+      든든하게 해결!
+    </h1>
+    <p class="hero-sub">
+      포항 지역 전문 — 에어컨 완전 분해 청소 &amp; 입주·이사 청소<br/>
+      항균·살균 처리로 속까지 깨끗하게, 빠르고 꼼꼼하게
+    </p>
+    <div class="hero-buttons">
+      <a class="btn-white" href="#reservation">지금 예약하기</a>
+      <a class="btn-naver-hero" href="https://map.naver.com/p/entry/place/2007117560" target="_blank" rel="noopener">📍 네이버 예약</a>
+      <a class="btn-outline-white" href="#gallery">시공 사례 보기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">500+</div>
+        <div class="label">누적 시공</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">100%</div>
+        <div class="label">분해 청소</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">★ 4.9</div>
+        <div class="label">고객 만족도</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 서비스 -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-tag">SERVICES</div>
+    <h2 class="section-title">포항 전문 청소 서비스</h2>
+    <p class="section-desc">에어컨 분해 청소부터 입주청소·가전제품 청소까지 한 번에 해결</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌬️</div>
+      <h3>에어컨 청소</h3>
+      <p>완전 분해 후 고압 세척·항균 처리</p>
+      <div class="price-list">
+        <div class="price-row"><span>벽걸이형</span><span class="price-val">70,000원</span></div>
+        <div class="price-row"><span>스탠드형</span><span class="price-val">120,000원</span></div>
+        <div class="price-row"><span>2in1형</span><span class="price-val">160,000원</span></div>
+        <div class="price-row"><span>1way 시스템형</span><span class="price-val">100,000원</span></div>
+        <div class="price-row"><span>4way 천장형</span><span class="price-val">150,000원</span></div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>입주 청소</h3>
+      <p>새집·이사 전후 주방·욕실·베란다 전체 꼼꼼 청소</p>
+      <div class="price-list">
+        <div class="price-row"><span>예약금</span><span class="price-val">50,000원</span></div>
+        <div class="price-row"><span>20평 이하</span><span class="price-val">250,000원</span></div>
+        <div class="price-row"><span>50평 이하</span><span class="price-val">400,000원</span></div>
+        <div class="price-row"><span>가정집 정기청소</span><span class="price-val">80,000원</span></div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>가전제품 청소</h3>
+      <p>전자레인지·세탁기·건조기 전문 분해 세척</p>
+      <div class="price-list">
+        <div class="price-row"><span>전자레인지</span><span class="price-val">20,000원</span></div>
+        <div class="price-row"><span>통돌이 세탁기</span><span class="price-val">80,000원</span></div>
+        <div class="price-row"><span>드럼 세탁기</span><span class="price-val">120,000원</span></div>
+        <div class="price-row"><span>건조기</span><span class="price-val">50,000원</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 갤러리 -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-tag">BEFORE &amp; AFTER</div>
+    <h2 class="section-title">실제 시공 사례</h2>
+    <p class="section-desc">포항 현장에서 직접 촬영한 에어컨 청소·입주청소 전·후 사진</p>
+  </div>
+  <div class="gallery-tabs">
+    <button class="tab-btn active" onclick="filterGallery('all', this)">전체</button>
+    <button class="tab-btn" onclick="filterGallery('before', this)">에어컨 청소 전</button>
+    <button class="tab-btn" onclick="filterGallery('after', this)">에어컨 청소 후</button>
+    <button class="tab-btn" onclick="filterGallery('house', this)">입주청소</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- 진행 과정 -->
+<section id="process">
+  <div class="section-header">
+    <div class="section-tag">PROCESS</div>
+    <h2 class="section-title">청소 진행 과정</h2>
+    <p class="section-desc">체계적인 6단계 프로세스로 안전하고 깨끗하게</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>예약 접수</h4>
+      <p>전화·온라인 예약 및 방문 일정 조율</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>현장 확인</h4>
+      <p>에어컨 상태 확인 및 청소 범위 안내</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>완전 분해</h4>
+      <p>커버·필터·팬·쿨링핀 분리</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h4>고압 세척</h4>
+      <p>전용 세제와 고압 스팀으로 찌든 먼지 제거</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">5</div>
+      <h4>항균 처리</h4>
+      <p>친환경 항균제 도포, 곰팡이·세균 제거</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">6</div>
+      <h4>재조립·점검</h4>
+      <p>정상 작동 확인 후 완료 사진 제공</p>
+    </div>
+  </div>
+</section>
+
+<!-- 리뷰 -->
+<section id="reviews">
+  <div class="section-header">
+    <div class="section-tag">REVIEWS</div>
+    <h2 class="section-title">고객 후기</h2>
+    <p class="section-desc">든든홈케어를 이용한 고객들의 생생한 후기</p>
+  </div>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">에어컨 틀 때마다 냄새가 났는데 청소 후 완전히 없어졌어요. 분해해서 보여주신 사진에 먼지가 이렇게 많은 줄 몰랐네요. 다음에도 꼭 부를게요!</p>
+      <div class="review-author">🏠 포항시 북구 · 벽걸이 2대</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">꼼꼼하게 분해해서 청소해 주셨고, 작업 전후 사진도 보내주셔서 믿음이 갔어요. 시간도 정확하게 지켜주셔서 너무 좋았습니다.</p>
+      <div class="review-author">🏠 포항시 남구 · 스탠드 1대</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">입주청소 맡겼는데 구석구석 정말 깨끗하게 해주셨어요. 새집처럼 반짝반짝해져서 너무 만족스럽습니다. 주변에도 소문 다 냈어요!</p>
+      <div class="review-author">🏠 포항시 북구 · 입주청소 33평</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">매년 여름 전에 맡기는데 항상 만족스럽습니다. 냉방 효율도 확실히 좋아지고 전기세도 절약되는 것 같아요. 강력 추천!</p>
+      <div class="review-author">🏠 포항시 남구 · 시스템 에어컨</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">이사하면서 에어컨 청소랑 입주청소 같이 맡겼는데 한 번에 해결되니 너무 편하더라고요. 가격도 합리적이고 친절하셨어요!</p>
+      <div class="review-author">🏠 포항시 북구 · 에어컨+입주청소</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">전화 응대부터 방문까지 모든 게 프로답습니다. 에어컨에서 나오는 검은 먼지 때문에 고민이었는데 완전 해결됐어요!</p>
+      <div class="review-author">🏠 포항시 남구 · 벽걸이 1대</div>
+    </div>
+  </div>
+</section>
+
+<!-- 예약 폼 -->
+<section id="reservation">
+  <div class="section-header">
+    <div class="section-tag">RESERVATION</div>
+    <h2 class="section-title">예약 문의</h2>
+    <p class="section-desc">양식을 작성하시면 담당자가 신속히 연락드립니다</p>
+  </div>
+  <div class="form-card">
+    <form id="reservationForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">이름 *</label>
+          <input type="text" id="name" name="name" placeholder="홍길동" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">연락처 *</label>
+          <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+        </div>
+        <div class="form-group full">
+          <label for="service">서비스 종류</label>
+          <select id="service" name="service" onchange="toggleAcFields(this.value)">
+            <option value="">선택해 주세요</option>
+            <optgroup label="🌬️ 에어컨 청소">
+              <option>벽걸이형 에어컨 청소 — 70,000원</option>
+              <option>스탠드형 에어컨 청소 — 120,000원</option>
+              <option>2in1형 에어컨 청소 — 160,000원</option>
+              <option>1way 시스템형 청소 — 100,000원</option>
+              <option>4way 천장형 청소 — 150,000원</option>
+            </optgroup>
+            <optgroup label="🏠 입주 청소">
+              <option>입주청소 20평 이하 — 250,000원</option>
+              <option>입주청소 50평 이하 — 400,000원</option>
+              <option>가정집 정기청소 — 80,000원</option>
+            </optgroup>
+            <optgroup label="🔧 가전제품 청소">
+              <option>전자레인지 청소 — 20,000원</option>
+              <option>통돌이 세탁기 청소 — 80,000원</option>
+              <option>드럼 세탁기 청소 — 120,000원</option>
+              <option>건조기 청소 — 50,000원</option>
+            </optgroup>
+            <optgroup label="📦 복합·기타">
+              <option>에어컨 + 입주청소 복합</option>
+              <option>기타 / 직접 문의</option>
+            </optgroup>
+          </select>
+        </div>
+        <div id="acFields" style="display:contents">
+        <div class="form-group">
+          <label for="ac_type">에어컨 종류</label>
+          <select id="ac_type" name="ac_type">
+            <option value="">선택해 주세요</option>
+            <option>벽걸이형 (70,000원)</option>
+            <option>스탠드형 (120,000원)</option>
+            <option>2in1형 (160,000원)</option>
+            <option>1way 시스템형 (100,000원)</option>
+            <option>4way 천장형 (150,000원)</option>
+            <option>혼합 (복수 종류)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ac_count">에어컨 대수</label>
+          <select id="ac_count" name="ac_count">
+            <option value="1">1대</option>
+            <option value="2">2대</option>
+            <option value="3">3대</option>
+            <option value="4">4대</option>
+            <option value="5">5대 이상</option>
+          </select>
+        </div>
+        </div>
+        <div id="houseFields" style="display:none" class="form-group full">
+          <label for="house_size">평형 / 면적</label>
+          <select id="house_size" name="house_size">
+            <option value="">선택해 주세요</option>
+            <option>원룸·오피스텔 (20㎡ 이하)</option>
+            <option>20평대 (66~82㎡)</option>
+            <option>30평대 (99~115㎡)</option>
+            <option>40평대 (132~148㎡)</option>
+            <option>50평 이상</option>
+            <option>상업공간·사무실</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="preferred_date">희망 방문일</label>
+          <input type="date" id="preferred_date" name="preferred_date" />
+        </div>
+        <div class="form-group full">
+          <label for="address">주소</label>
+          <input type="text" id="address" name="address" placeholder="포항시 북구 흥해읍 ..." />
+        </div>
+        <div class="form-group full">
+          <label for="message">기타 문의사항</label>
+          <textarea id="message" name="message" placeholder="에어컨 상태나 특이사항을 입력해 주세요"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" type="submit" id="submitBtn">예약 문의 보내기 →</button>
+      <div id="form-result"></div>
+      <p class="privacy-note">입력하신 정보는 예약 처리 목적으로만 사용되며 안전하게 보관됩니다.</p>
+    </form>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>지금 바로 예약·문의하기</h2>
+  <p>친절하게 상담해 드립니다. 견적은 무료입니다!</p>
+  <a class="cta-phone" href="tel:01056236978">010-5623-6978</a>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a class="btn-white" href="#reservation">온라인 예약하기</a>
+    <a class="btn-naver-cta" href="https://map.naver.com/p/entry/place/2007117560" target="_blank" rel="noopener">📍 네이버 플레이스 예약</a>
+  </div>
+</section>
+
+<!-- 푸터 -->
+<footer>
+  <div>
+    <div class="footer-brand">든든홈케어</div>
+    <div style="margin-top:.3rem">포항 에어컨 청소 · 입주청소 전문</div>
+  </div>
+  <div style="text-align:right">
+    <div>📞 010-5623-6978</div>
+    <div style="margin-top:.3rem">© 2024 든든홈케어. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- 플로팅 버튼 그룹 -->
+<div class="floating-btns">
+  <a class="floating-naver" href="https://map.naver.com/p/entry/place/2007117560" target="_blank" rel="noopener">📍 네이버 예약</a>
+  <a class="floating-cta" href="tel:01056236978" title="전화 문의">📞</a>
+</div>
+
+<!-- 라이트박스 -->
+<div id="lightbox">
+  <span class="close-btn" onclick="closeLightbox()">✕</span>
+  <button class="prev" onclick="moveLightbox(-1)">‹</button>
+  <img id="lightboxImg" src="" alt="시공사례" />
+  <button class="next" onclick="moveLightbox(1)">›</button>
+</div>
+
+<script>
+// ─── 갤러리 데이터 ───────────────────────────────────────────
+const galleryItems = [
+  // 첫 번째 세트 (청소 전 - 172915926)
+  { src: 'images/KakaoTalk_20260529_172915926.jpg',    type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_01.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_02.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_03.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_04.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_05.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_06.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_07.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_08.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_09.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_10.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_11.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_12.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_13.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_14.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_15.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_16.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_17.jpg', type: 'before', label: '청소 전' },
+  { src: 'images/KakaoTalk_20260529_172915926_18.jpg', type: 'before', label: '청소 전' },
+  // 두 번째 세트 (에어컨 청소 후 - 173202048)
+  { src: 'images/KakaoTalk_20260529_173202048.jpg',    type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_01.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_02.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_03.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_04.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_05.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_06.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_07.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_08.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_09.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_10.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_11.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_12.jpg', type: 'after', label: '에어컨 청소 후' },
+  { src: 'images/KakaoTalk_20260529_173202048_13.jpg', type: 'after', label: '에어컨 청소 후' },
+  // 세 번째 세트 (세탁기·시스템에어컨 청소 - 172911360)
+  { src: 'images/KakaoTalk_20260529_172911360.jpg',    type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_01.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_02.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_03.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_04.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_05.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_06.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_07.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_08.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_09.jpg', type: 'before', label: '가전 청소 전' },
+  { src: 'images/KakaoTalk_20260529_172911360_10.jpg', type: 'after',  label: '가전 청소 후' },
+  { src: 'images/KakaoTalk_20260529_172911360_11.jpg', type: 'after',  label: '가전 청소 후' },
+  { src: 'images/KakaoTalk_20260529_172911360_12.jpg', type: 'after',  label: '가전 청소 후' },
+  { src: 'images/KakaoTalk_20260529_172911360_13.jpg', type: 'after',  label: '가전 청소 후' },
+  { src: 'images/KakaoTalk_20260529_172911360_14.jpg', type: 'after',  label: '가전 청소 후' },
+  { src: 'images/KakaoTalk_20260529_172911360_15.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_16.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_17.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_18.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_19.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_20.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_21.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_22.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_23.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_24.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_25.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_26.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_27.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_28.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  { src: 'images/KakaoTalk_20260529_172911360_29.jpg', type: 'after',  label: '시스템 에어컨 청소' },
+  // 네 번째 세트 (입주청소 완료 - 230618887)
+  { src: 'images/KakaoTalk_20260529_230618887.jpg',    type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_01.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_02.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_03.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_04.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_05.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_06.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_07.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_08.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_09.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_10.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_11.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_12.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_13.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_14.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_15.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_16.jpg', type: 'house', label: '입주청소' },
+  { src: 'images/KakaoTalk_20260529_230618887_17.jpg', type: 'house', label: '입주청소' },
+];
+
+let currentFilter = 'all';
+let currentIndex  = 0;
+let filteredItems = [...galleryItems];
+
+function buildGallery(filter) {
+  currentFilter = filter;
+  filteredItems = filter === 'all' ? galleryItems : galleryItems.filter(i => i.type === filter);
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = filteredItems.map((item, idx) => `
+    <div class="gallery-item" onclick="openLightbox(${idx})" data-type="${item.type}">
+      <img src="${item.src}" alt="${item.label}" loading="lazy" />
+      <span class="badge badge-${item.type}">${item.label}</span>
+    </div>
+  `).join('');
+}
+
+function filterGallery(type, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildGallery(type);
+}
+
+// 라이트박스
+function openLightbox(idx) {
+  currentIndex = idx;
+  document.getElementById('lightboxImg').src = filteredItems[idx].src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function moveLightbox(dir) {
+  currentIndex = (currentIndex + dir + filteredItems.length) % filteredItems.length;
+  document.getElementById('lightboxImg').src = filteredItems[currentIndex].src;
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape')     closeLightbox();
+  if (e.key === 'ArrowLeft')  moveLightbox(-1);
+  if (e.key === 'ArrowRight') moveLightbox(1);
+});
+
+// 햄버거 메뉴
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('mobile-open');
+}
+
+// ─── 예약 폼 제출 ─────────────────────────────────────────────
+document.getElementById('reservationForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn    = document.getElementById('submitBtn');
+  const result = document.getElementById('form-result');
+  btn.disabled = true;
+  btn.textContent = '전송 중...';
+  result.style.display = 'none';
+
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData.entries());
+
+  try {
+    const res = await fetch('/api/reservation', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (json.success) {
+      result.className = 'success';
+      result.textContent = '✅ 예약 문의가 접수됐습니다! 빠른 시일 내로 연락드리겠습니다.';
+      e.target.reset();
+    } else {
+      throw new Error(json.error || '오류');
+    }
+  } catch (err) {
+    result.className = 'error';
+    result.textContent = '❌ 전송 중 오류가 발생했습니다. 전화(010-5623-6978)로 문의해 주세요.';
+  } finally {
+    result.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = '예약 문의 보내기 →';
+  }
+});
+
+// ─── 서비스 선택에 따른 필드 토글 ────────────────────────────
+function toggleAcFields(val) {
+  const houseVals = ['입주청소 20평 이하 — 250,000원', '입주청소 50평 이하 — 400,000원', '가정집 정기청소 — 80,000원',
+                     '전자레인지 청소 — 20,000원', '통돌이 세탁기 청소 — 80,000원', '드럼 세탁기 청소 — 120,000원', '건조기 청소 — 50,000원'];
+  const isHouse = houseVals.includes(val);
+  const isBoth  = val === '에어컨 + 입주청소 복합';
+
+  document.getElementById('acFields').style.display   = (isHouse && !isBoth) ? 'none' : 'contents';
+  document.getElementById('houseFields').style.display = (isHouse || isBoth) ? 'block' : 'none';
+}
+
+// 초기화
+buildGallery('all');
+</script>
+</body>
+</html>

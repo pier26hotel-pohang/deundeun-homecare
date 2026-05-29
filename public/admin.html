@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>든든홈케어 관리자</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --primary: #1a6fc4; --bg: #f4f8fb; --radius: 10px; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: #1a1a2e; }
+
+    /* 로그인 */
+    #loginScreen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0d3b6e, #1a6fc4);
+    }
+    .login-card {
+      background: #fff; border-radius: 16px; padding: 2.5rem 2rem;
+      width: 320px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    .login-card h1 { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-bottom: .3rem; }
+    .login-card p  { font-size: .85rem; color: #6b7280; margin-bottom: 1.5rem; }
+    .login-card input {
+      width: 100%; padding: .75rem 1rem; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; font-size: .95rem; font-family: inherit; outline: none;
+      margin-bottom: .8rem; transition: border-color .2s;
+    }
+    .login-card input:focus { border-color: var(--primary); }
+    .login-card button {
+      width: 100%; background: var(--primary); color: #fff;
+      border: none; border-radius: 999px; padding: .85rem;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    #loginError { color: #dc2626; font-size: .85rem; margin-top: .7rem; display: none; }
+
+    /* 어드민 레이아웃 */
+    #adminApp { display: none; }
+    header {
+      background: #fff; padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06); position: sticky; top: 0; z-index: 10;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    header button {
+      background: none; border: 1.5px solid #e5e7eb; border-radius: 999px;
+      padding: .4rem 1rem; font-size: .85rem; cursor: pointer; color: #6b7280;
+    }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+    /* 통계 카드 */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: #fff; border-radius: var(--radius); padding: 1.3rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    .stat-card .label { font-size: .8rem; color: #6b7280; font-weight: 600; }
+    .stat-card .value { font-size: 2rem; font-weight: 800; color: var(--primary); margin-top: .3rem; }
+
+    /* 필터 */
+    .toolbar {
+      display: flex; gap: .8rem; flex-wrap: wrap; align-items: center;
+      margin-bottom: 1.2rem;
+    }
+    .toolbar input {
+      flex: 1; min-width: 200px; padding: .6rem 1rem;
+      border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: .9rem;
+      font-family: inherit; outline: none;
+    }
+    .toolbar select {
+      padding: .6rem .9rem; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; font-size: .9rem; font-family: inherit; outline: none;
+    }
+    .toolbar button {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; padding: .6rem 1.2rem; font-size: .9rem;
+      font-weight: 600; cursor: pointer;
+    }
+
+    /* 테이블 */
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    thead th {
+      background: #f9fafb; padding: .9rem 1rem; text-align: left;
+      font-weight: 700; color: #374151; border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid #f3f4f6; transition: background .15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f0f7ff; }
+    tbody td { padding: .75rem 1rem; vertical-align: middle; }
+    .status-badge {
+      display: inline-block; padding: .2rem .7rem; border-radius: 999px;
+      font-size: .75rem; font-weight: 700;
+    }
+    .status-신규     { background: #dbeafe; color: #1d4ed8; }
+    .status-상담중   { background: #fef3c7; color: #b45309; }
+    .status-완료     { background: #d1fae5; color: #065f46; }
+    .status-취소     { background: #fee2e2; color: #991b1b; }
+    .status-select {
+      border: 1px solid #e5e7eb; border-radius: 6px;
+      padding: .3rem .5rem; font-size: .8rem; cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* 페이지네이션 */
+    .pagination { display: flex; gap: .5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    .page-btn {
+      padding: .4rem .85rem; border-radius: 8px; border: 1.5px solid #e5e7eb;
+      background: #fff; font-size: .85rem; cursor: pointer; font-family: inherit;
+    }
+    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* 엑셀 다운로드 */
+    .download-btn {
+      background: #16a34a; color: #fff; border: none;
+      border-radius: 8px; padding: .6rem 1.2rem; font-size: .9rem;
+      font-weight: 600; cursor: pointer;
+    }
+
+    #loadingMsg { text-align: center; padding: 2rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+
+<!-- 로그인 -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>🏠 든든홈케어</h1>
+    <p>관리자 페이지</p>
+    <input type="password" id="adminKeyInput" placeholder="관리자 비밀번호" />
+    <button onclick="doLogin()">로그인</button>
+    <div id="loginError">비밀번호가 올바르지 않습니다</div>
+  </div>
+</div>
+
+<!-- 관리자 앱 -->
+<div id="adminApp">
+  <header>
+    <h1>든든홈케어 관리자</h1>
+    <button onclick="doLogout()">로그아웃</button>
+  </header>
+  <main>
+    <!-- 통계 -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card"><div class="label">전체 고객</div><div class="value" id="statTotal">-</div></div>
+      <div class="stat-card"><div class="label">이번 달 신규</div><div class="value" id="statMonth">-</div></div>
+      <div class="stat-card"><div class="label">신규 대기</div><div class="value" id="statNew">-</div></div>
+      <div class="stat-card"><div class="label">완료</div><div class="value" id="statDone">-</div></div>
+    </div>
+
+    <!-- 툴바 -->
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="이름·전화번호·주소 검색" oninput="debounceSearch()" />
+      <select id="statusFilter" onchange="loadCustomers(1)">
+        <option value="">전체 상태</option>
+        <option>신규</option>
+        <option>상담중</option>
+        <option>완료</option>
+        <option>취소</option>
+      </select>
+      <button onclick="loadCustomers(1)">검색</button>
+      <button class="download-btn" onclick="downloadCSV()">📥 CSV 다운로드</button>
+    </div>
+
+    <!-- 테이블 -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>접수일시</th>
+            <th>이름</th>
+            <th>연락처</th>
+            <th>서비스</th>
+            <th>에어컨</th>
+            <th>희망일</th>
+            <th>주소</th>
+            <th>메모</th>
+            <th>상태</th>
+          </tr>
+        </thead>
+        <tbody id="customerBody">
+          <tr><td colspan="10" id="loadingMsg">데이터를 불러오는 중...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+</div>
+
+<script>
+let adminKey = '';
+let currentPage = 1;
+let totalPages  = 1;
+let searchTimer = null;
+
+function doLogin() {
+  const key = document.getElementById('adminKeyInput').value;
+  adminKey = key;
+  fetch('/api/stats', { headers: { 'x-admin-key': key } })
+    .then(r => {
+      if (r.status === 401) throw new Error('unauthorized');
+      return r.json();
+    })
+    .then(data => {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminApp').style.display = 'block';
+      updateStats(data);
+      loadCustomers(1);
+    })
+    .catch(() => {
+      document.getElementById('loginError').style.display = 'block';
+    });
+}
+
+document.getElementById('adminKeyInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function doLogout() {
+  adminKey = '';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('adminApp').style.display = 'none';
+}
+
+function updateStats(data) {
+  document.getElementById('statTotal').textContent = data.total;
+  document.getElementById('statMonth').textContent = data.thisMonth;
+  const newStat  = data.byStatus.find(s => s.status === '신규');
+  const doneStat = data.byStatus.find(s => s.status === '완료');
+  document.getElementById('statNew').textContent  = newStat  ? newStat.cnt  : 0;
+  document.getElementById('statDone').textContent = doneStat ? doneStat.cnt : 0;
+}
+
+function loadCustomers(page) {
+  currentPage = page;
+  const search = document.getElementById('searchInput').value;
+  const status = document.getElementById('statusFilter').value;
+  const params = new URLSearchParams({ page, limit: 20 });
+  if (search) params.set('search', search);
+  if (status) params.set('status', status);
+
+  fetch(`/api/customers?${params}`, { headers: { 'x-admin-key': adminKey } })
+    .then(r => r.json())
+    .then(data => {
+      renderTable(data.customers);
+      totalPages = Math.ceil(data.total / 20);
+      renderPagination(page, totalPages);
+    });
+}
+
+function renderTable(customers) {
+  const tbody = document.getElementById('customerBody');
+  if (!customers.length) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2rem;color:#9ca3af">데이터가 없습니다</td></tr>';
+    return;
+  }
+  tbody.innerHTML = customers.map(c => `
+    <tr>
+      <td>${c.id}</td>
+      <td style="white-space:nowrap">${c.created_at ? c.created_at.slice(0,16) : '-'}</td>
+      <td><strong>${esc(c.name)}</strong></td>
+      <td><a href="tel:${esc(c.phone)}" style="color:var(--primary);text-decoration:none">${esc(c.phone)}</a></td>
+      <td>${esc(c.service || '-')}</td>
+      <td>${esc(c.ac_type || '-')} ${c.ac_count ? c.ac_count + '대' : ''}</td>
+      <td>${esc(c.preferred_date || '-')}</td>
+      <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(c.address)}">${esc(c.address || '-')}</td>
+      <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(c.message)}">${esc(c.message || '-')}</td>
+      <td>
+        <select class="status-select" onchange="updateStatus(${c.id}, this.value)">
+          ${['신규','상담중','완료','취소'].map(s =>
+            `<option${s === c.status ? ' selected' : ''}>${s}</option>`
+          ).join('')}
+        </select>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderPagination(current, total) {
+  const el = document.getElementById('pagination');
+  if (total <= 1) { el.innerHTML = ''; return; }
+  let html = '';
+  for (let i = 1; i <= total; i++) {
+    html += `<button class="page-btn${i === current ? ' active' : ''}" onclick="loadCustomers(${i})">${i}</button>`;
+  }
+  el.innerHTML = html;
+}
+
+function updateStatus(id, status) {
+  fetch(`/api/customers/${id}`, {
+    method:  'PATCH',
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+    body:    JSON.stringify({ status }),
+  });
+}
+
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadCustomers(1), 400);
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function downloadCSV() {
+  const params = new URLSearchParams({ page: 1, limit: 9999 });
+  const search = document.getElementById('searchInput').value;
+  const status = document.getElementById('statusFilter').value;
+  if (search) params.set('search', search);
+  if (status) params.set('status', status);
+
+  fetch(`/api/customers?${params}`, { headers: { 'x-admin-key': adminKey } })
+    .then(r => r.json())
+    .then(data => {
+      const headers = ['ID','접수일시','이름','연락처','서비스','에어컨종류','대수','희망방문일','주소','메모','상태'];
+      const rows = data.customers.map(c => [
+        c.id, c.created_at, c.name, c.phone, c.service, c.ac_type, c.ac_count,
+        c.preferred_date, c.address, c.message, c.status
+      ].map(v => `"${String(v||'').replace(/"/g,'""')}"`));
+      const csv = '﻿' + [headers, ...rows].map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `든든홈케어_고객목록_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    });
+}
+</script>
+</body>
+</html>
